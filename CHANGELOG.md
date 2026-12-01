@@ -306,6 +306,50 @@ and this project adheres to
   upgrade linux-mainline to 7.3.6 (meta-riscv), add the upstream RKNPU, RKNN and
   Rocket AI accelerator support (meta-rockchip), and fix usbhost on uno-q with
   kernel 7.4 (meta-qcom-arduino)
+- Add a RecipeCheckEvent and BB_CACHE_EXTRAVARS for per-recipe host tool checks,
+  let the crate fetcher use a configurable registry and index URL, select the
+  highest matching version for PREFERRED_VERSION, and fix fetcher URL data reuse
+  after a datastore is freed, per-URL wget command lines and a uihelper
+  exception when a TaskStarted handler fails (bitbake)
+- Add RECIPE_HOSTTOOLS so recipes declare the extra host tools they need, trim
+  the global HOSTTOOLS list and warn about such recipes at the start of a build,
+  upgrade glib-2.0 to 2.90.2, gtk4 to 4.24.2, gpgme to 2.3.1, libffi to 3.8.2,
+  ovmf to edk2-stable202611, picolibc to 1.8.12, shadow to 4.20.4, cargo-c to
+  0.10.28, libpcap to 1.11.1, librepo to 1.22.1, libxfont2 to 2.0.10,
+  python3-babel to 2.19.0 and python3-packaging to 26.4, enable lzma in
+  erofs-utils, fix musl local time before a zone's first transition, ffmpeg's
+  RISC-V assembly with clang, the glib-2.0 gdbus-server-auth ptest as non-root
+  and efibootmgr's get_entry(), and enable unlock-notify in native sqlite3
+  (oe-core)
+- Security fixes for gcc (CVE-2026-114691, CVE-2026-115455), zip
+  (CVE-2018-13410, CVE-2026-130335), m4 (CVE-2026-107189), inetutils
+  (CVE-2026-95510), busybox (CVE-2026-136411), gpgme (CVE-2026-129975) and
+  libxfont2 (CVE-2026-109909, CVE-2026-109920) (oe-core)
+- Upgrade influxdb to 1.13.2 (with a new libflux recipe), vulkan-cts to 1.4.7.1,
+  mpd to 0.25, tftp-hpa to 7.2, trace-cmd to 3.4, ripgrep to 16.0.0, tailscale
+  to 1.106.1, breakpad to 2026.07.24, gnulib to 202607, sdbus-c++ to 2.4.0,
+  ot-br-posix and ot-daemon to 2026.11.0, librelp to 1.15.0 (relicensed to
+  Apache-2.0), pcp to 7.2.3, magic-enum to 0.10.0, include-what-you-use to 0.27,
+  cockpit to 373, pipewire to 1.6.12, python3-scapy to 2.8.0, python3-snappy to
+  0.7.3, hotdoc to 0.18.3 and many other packages, build minio as the server
+  from the PGSTY Silo fork with a new minio-client recipe, add python3-cramjam,
+  python3-feedgen and python3-py-ecc, let about 25 python recipes build with
+  flit_core 4, remove python3-intervals (use python3-portion), edid-decode (use
+  v4l-utils), ctapi-common, ttf-droid and the git versions of dracut, libplist
+  and libusbmuxd, fix python3-kivy with Cython 3.3, coremark-pro parallel build
+  races and syzkaller's check-syzos with llvm-objdump, and update many git
+  recipes to their latest upstream tips (meta-oe, meta-python, meta-networking,
+  meta-multimedia, meta-gnome, meta-filesystems, meta-initramfs, meta-webserver,
+  meta-perl)
+- Security fixes for psqlodbc (CVE-2026-138404, CVE-2026-138405,
+  CVE-2026-138406) and librelp (CVE-2026-132888) (meta-oe)
+- Update Qt to 6.12.2 (meta-qt6), move linux-qcom-6.18 (v6.18.63) to the
+  qcom-6.18.y-20261128 tag and the linux-qcom 7.3 early sample kernel to
+  qcom-7.3-es-20261129, upgrade fastrpc to 1.0.10, kgsl-dlkm to 2.0.3 and
+  trusted-firmware-a-qcom, and boot-test both Nord machines on both kernels in
+  CI (meta-qcom)
+- Revert the kernel-module-nxp-wlan mwifiex device wakeup change
+  (meta-freescale)
 
 ### Added
 
