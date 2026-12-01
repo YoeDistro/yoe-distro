@@ -350,6 +350,18 @@ and this project adheres to
   CI (meta-qcom)
 - Revert the kernel-module-nxp-wlan mwifiex device wakeup change
   (meta-freescale)
+- Backport the glib fix for the -Wsign-conversion warning in the GString tests,
+  which breaks glib-2.0 2.90.2 builds with clang (meta-yoe)
+- Switch kernel-module-nxp-wlan to the Freescale/mwifiex-fslc fork and bump
+  linux-fslc-imx for the tee_skcipher init fix (meta-freescale)
+- Move the linux-qcom 7.3 early sample kernel to qcom-7.3-es-20261130, rebase
+  u-boot-qcom qcom-next to v2027.01-rc3, upgrade adreno to 1.887.8, the camxlib
+  libraries to 1.0.66, and trusted-firmware-a-qcom, ship psi.bin, dcb.bin and
+  dcp.bin in qcomflash images, add the Shikra IQS M.2 Wi-Fi and Bluetooth
+  overlay, and use one SELinux bbappend for all linux-qcom kernels (meta-qcom)
+- Drop the qtapplicationmanager musl patches that are now fixed upstream
+  (meta-qt6)
+- Build the Rocket NPU driver as a module (meta-rockchip)
 
 ### Added
 
@@ -357,6 +369,7 @@ and this project adheres to
   ventuno-q (Arduino VENTUNO Q, QCS8275) projects, which boot through UEFI
   (systemd-boot + UKI) with the efi distro feature enabled (meta-qcom-arduino,
   conf/projects)
+- Add the Hawi-MTP machine with its boot firmware and packagegroups (meta-qcom)
 
 ### Removed
 
