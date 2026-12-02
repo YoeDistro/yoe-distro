@@ -26,7 +26,7 @@ repos:
     url: https://github.com/YoeDistro/meta-security
     path: layers/meta-security
     layers:
-      .:
+      meta-security:
       meta-tpm:
 
   meta-freescale:
