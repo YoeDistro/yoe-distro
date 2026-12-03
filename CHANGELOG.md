@@ -363,6 +363,55 @@ and this project adheres to
   (meta-qt6)
 - Build the Rocket NPU driver as a module (meta-rockchip)
 
+- Migrate meta-yoe and the project layer lists to the new layer format:
+  layer.conf now sets only LAYERNAME and LAYERDEPENDS, dynamic-layers become
+  dynamic-recipes/<layername>, bblayers.conf moves to LCONF_VERSION 8, odroid-c4
+  and var-som-mx8 use meta-odroid and meta-security from their new
+  subdirectories, beaglebone adds meta-beagle, and the Variscite projects add
+  meta-variscite-bsp-common (meta-yoe, conf/projects, kas)
+- Use DISTRO_FEATURES_OPTED_OUT, the new name of
+  DISTRO_FEATURES_BACKFILL_CONSIDERED, in the busyboxinit profile, and drop the
+  glib-2.0 clang hot-fix now that oe-core carries the fix (meta-yoe)
+- Switch to the new layer format: layers are identified by LAYERNAME instead of
+  collections, layer priorities no longer affect provider selection, add
+  bb.utils.have_layer(), allow addfragments to be called more than once and stop
+  warning about BB_LAYER_FILTER_FUNC (bitbake)
+- Migrate to the new layer format and update bitbake-layers, devtool,
+  recipetool, checklayer, configfragments and oeqa for it, update pseudo to
+  1.99.3, upgrade diffoscope to 340, dbus-glib to 0.116, which to 2.26, fribidi
+  to 1.0.18 and libxml-parser-perl to 2.61, add UBOOT_FIT_CONFIGURATIONS,
+  UBOOT_FIT_LOADABLES and UBOOT_FIT_MKIMAGE_EXTRA_OPTS to uboot-sign, a
+  python3-babel ptest and a pipewire PACKAGECONFIG for qemu, use the shared
+  libunistring for gettext on musl, stop uki.bbclass from taking hwids from the
+  build host, and fix the glib-2.0 string test with clang on unsigned char
+  targets and the picolibc-helloworld hang on qemuarm (oe-core)
+- Migrate all layers to the new layer format and use bb.utils.have_layer(),
+  upgrade nodejs to 26.14.0, live555 to 2026.06.24 and libjson-perl to 4.11,
+  build tclap from the 1.4.0 release tarball, add a pg-cron ptest and package
+  pg_regress as postgresql-regress, fix the bundled xxHash in php with -Og, a
+  parallel build race in pcp's vendored libvalkey, open-vm-tools DEPENDS and the
+  python3-scrypt and python3-scapy (musl) ptests, and fix the upstream version
+  checks of about 15 recipes (meta-oe, meta-python, meta-networking,
+  meta-multimedia, meta-perl, meta-initramfs)
+- Move linux-qcom-6.18 (v6.18.63) to the qcom-6.18.y-20261201 tag, upgrade
+  firmware-qcom-boot-nord to 00016, package the camx networks, enable the OP-TEE
+  TA package for Nord and fix the user and group of the /var/lib/tee partition
+  (meta-qcom)
+- Upgrade sssd to 2.13.2, aide to 0.19.5, crowdsec to 1.8.2, suricata to 8.0.8,
+  python3-suricata-update to 1.3.8 and swtpm to 0.10.2 (with sysusers and
+  tmpfiles support), fix parsec-tool with Rust 1.100 and stop enabling efi in
+  systemd for tpm2 (meta-security)
+- Migrate meta-elm-binary, meta-odroid, meta-qt6, meta-variscite-bsp and
+  meta-variscite-bsp-common to the new layer format (meta-elm-binary,
+  meta-odroid, meta-qt6, meta-variscite-bsp, meta-variscite-bsp-common)
+- Support larger secure boot variables on corstone1000 and keep its OP-TEE
+  components on 4.10 (meta-arm)
+- Bump linux-fslc-imx so SDMA starts without firmware and move
+  kernel-module-nxp-wlan to the lf-6.18.37_2.1.0-imx fork branch
+  (meta-freescale)
+- Install the generated conftest headers from nvidia-kernel-oot and fix the
+  libGLX_nvidia path in drivers.csv (meta-tegra)
+
 ### Added
 
 - Add the meta-qcom-arduino BSP layer and the uno-q (Arduino UNO Q, QRB2210) and
@@ -370,11 +419,16 @@ and this project adheres to
   (systemd-boot + UKI) with the efi distro feature enabled (meta-qcom-arduino,
   conf/projects)
 - Add the Hawi-MTP machine with its boot firmware and packagegroups (meta-qcom)
+- Add the pgtap, orafce, pgaudit and pgvector PostgreSQL extensions and a
+  ptest-pgxs class for PGXS extension tests (meta-oe)
+- Add the shikra-evk-open-fw machine, booting through U-Boot SPL with TF-A and
+  OP-TEE, and boot-test it in CI (meta-qcom)
 
 ### Removed
 
 - Remove the meta-clang layer; the clang toolchain recipes now live in oe-core
   (conf/projects, kas)
+- Remove the nss-myhostname recipe; systemd builds the same NSS module (oe-core)
 
 ## [2026.10] - 2026-10-31
 
