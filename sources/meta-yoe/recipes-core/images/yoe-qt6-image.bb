@@ -28,6 +28,6 @@ export IMAGE_BASENAME = "yoe-qt6-image"
 QB_MEM = "-m 1024"
 
 python() {
-    if 'qt6-layer' not in d.getVar('BBFILE_COLLECTIONS').split():
+    if not bb.utils.have_layer('meta-qt6', d):
         raise bb.parse.SkipRecipe('Requires meta-qt6 in bblayers.conf')
 }
