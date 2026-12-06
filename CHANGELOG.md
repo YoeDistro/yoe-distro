@@ -412,6 +412,53 @@ and this project adheres to
 - Install the generated conftest headers from nvidia-kernel-oot and fix the
   libGLX_nvidia path in drivers.csv (meta-tegra)
 
+- Document the parsing order, dynamic recipes and LAYER\* variables for the new
+  layer format, and fix a NameError in profile_function() and the better_compile
+  error handler (bitbake)
+- Make pipewire the default audio DISTRO_FEATURE in place of pulseaudio and move
+  pipewire, wireplumber and doxygen from meta-oe, upgrade rust to 1.100.1,
+  clang/llvm to 23.1.7, openssl to 4.1.1, qemu to 11.1.4, webkitgtk to 2.54.4,
+  wpa-supplicant to 2.12.1, dhcpcd to 10.5.3, gtk-doc to 1.37.1 and
+  python3-flit-core to 4.2.0 (with its users allowed to build with flit_core 4),
+  split python3-misc into python3-core and other packages, add the PURLs of
+  source downloads to the SPDX 3.0 output, deploy U-Boot ELF and SREC images,
+  let uki.bbclass select between several devicetrees, install python wheels
+  without unzip-native, and fix the elfutils backtrace ptests on musl and a
+  bsdcpio ptest flake in libarchive (oe-core)
+- Security fixes for u-boot (CVE-2026-29007, CVE-2026-29008) and libsolv
+  (CVE-2026-48864) (oe-core)
+- Build PulseAudio clients (GNOME, Xfce, libao) against libpulse instead of the
+  pulseaudio server, upgrade hostapd to 2.12.1, gnome-shell and mutter to 51.2,
+  samba to 4.25.2, zfs to 2.4.5, freerdp3 to 3.34.1, poppler to 26.12.0,
+  webkitgtk3 to 2.54.4, libsdl3 to 3.4.22, nss to 3.135, rocksdb to 11.14.0,
+  openvpn to 2.7.10, tailscale to 1.106.3, cockpit to 374 and many python
+  packages, extend the ptest-pgxs class, give each tbb ptest a timeout and fix
+  the python3-yappi, python3-betamax, python3-wrapt and librelp ptests (meta-oe,
+  meta-python, meta-networking, meta-multimedia, meta-gnome, meta-xfce)
+- Security fixes for rsyslog (CVE-2026-129837) (meta-oe)
+- Drop the upstreamed UEFI secure boot patch from u-boot (meta-arm)
+- Set KERNEL_LOCALVERSION in linux-imx and the Boundary, Kontron and Variscite
+  kernels, and pack the M-core images for i.MX 8/9 into imx-boot
+  (meta-freescale, meta-freescale-3rdparty)
+- Move linux-qcom-6.18 (v6.18.63) to the qcom-6.18.y-20261202 tag, update
+  linux-qcom-next to 7.4-rc4 and u-boot-qcom to v2027.01-rc3, upgrade qairt-sdk
+  to 2.52.1, onnxruntime-qnn to 2.8.0, the Hexagon DSP binaries and the boot
+  firmware, fetch Qualcomm prebuilts from softwarecenter.qualcomm.com, run
+  OP-TEE as an FF-A partition on Nord and switch iq-x5121-evk and iq-x7181-evk
+  to KVM (meta-qcom)
+- Limit meta-qt6 LAYERSERIES_COMPAT to garburn and use the meta-qcom
+  known-failures list in the meta-qcom-arduino CI (meta-qt6, meta-qcom-arduino)
+- Upgrade linux-mainline to 7.3.7, add fan control and fix the UFS power mode
+  change on the SpacemiT K3 CoM260, and migrate to the new layer format
+  (meta-riscv)
+- Upgrade SWUpdate to 2026.12, drop SWUpdate 2025.12 and migrate to the new
+  layer format (meta-swupdate)
+- Update to JetPack 7.2.2 (L4T R39.2.2: kernel, nvidia-kernel-oot, UEFI,
+  TensorRT 11.4.1, VPI 4.1.6, Nsight Systems 2026.5), split vulkan-sc into
+  closed-source L4T and open-source community packages, enable AF_XDP, migrate
+  to the new layer format and extend the TensorRT, VPI and MMAPI tests
+  (meta-tegra, meta-tegra-community)
+
 ### Added
 
 - Add the meta-qcom-arduino BSP layer and the uno-q (Arduino UNO Q, QRB2210) and
@@ -424,11 +471,18 @@ and this project adheres to
 - Add the shikra-evk-open-fw machine, booting through U-Boot SPL with TF-A and
   OP-TEE, and boot-test it in CI (meta-qcom)
 
+- Add the Eliza-EVK eMMC and IPQ9574 RDP433 machines (meta-qcom)
+- Add the libpulse and pgbouncer recipes (meta-oe)
+- Add the venus-protocol recipe (oe-core)
+- Add the nvidia-video-codec-sdk 13.0.37 recipe (meta-tegra)
+
 ### Removed
 
 - Remove the meta-clang layer; the clang toolchain recipes now live in oe-core
   (conf/projects, kas)
 - Remove the nss-myhostname recipe; systemd builds the same NSS module (oe-core)
+- Remove the pulseaudio recipe (oe-core) and the paprefs, pavucontrol and
+  python3-pulsectl recipes (meta-oe)
 
 ## [2026.10] - 2026-10-31
 
