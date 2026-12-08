@@ -459,6 +459,37 @@ and this project adheres to
   to the new layer format and extend the TensorRT, VPI and MMAPI tests
   (meta-tegra, meta-tegra-community)
 
+- Update the monitor-disk-space fragment location in the default registry
+  (bitbake)
+- Upgrade strongswan to 6.2.0 (3DES and SHA-1 dropped from the default
+  proposals), gensio to 3.0.5, ser2net to 4.6.10, hostapd to 2.12.2, freerdp3 to
+  3.34.2, imagemagick to 7.1.2-37, tailscale to 1.106.4, redis to 8.12.1, qpdf
+  to 12.4.3, minio and minio-client to 2026-12-06, openipmi to 2.0.39, pcsc-lite
+  to 2.5.5, libgtop to 2.41.5, xfstests to 2026.12.07, exiftool, lemon, ctags,
+  bpftool-native, libjson-perl and many python packages, use PipeWire for
+  Bluetooth audio in gnome-bluetooth and packagegroup-tools-bluetooth, fix a
+  gupnp race that dropped events arriving before the SUBSCRIBE response
+  (gupnp-igd ptest hang), fix the libopus build on ARMv8 AArch32 with GCC, keep
+  the output of failing tbb ptests and make the ptest-pgxs class stricter
+  (meta-oe, meta-python, meta-networking, meta-multimedia, meta-gnome,
+  meta-filesystems)
+- Security fixes for strongswan (CVE-2026-132811, CVE-2026-132812,
+  CVE-2026-132813, CVE-2026-132815, CVE-2026-132816, CVE-2026-132817,
+  CVE-2026-132818, CVE-2026-132819, CVE-2026-132820, CVE-2026-132821)
+  (meta-networking)
+- Remove the FVP boot menu delays and extend the RDN2 and RDV2 FVP device tests
+  (meta-arm)
+- Simplify the i.MX 9 imx-boot build function (meta-freescale)
+- Move linux-qcom-6.18 to the qcom-6.18.y-20261206 tag, update linux-qcom-es-7.3
+  to the qcom-7.3-es-20261205 tag, upgrade gst-plugins-imsdk to 2.1.0 and the
+  IQ-X7181 boot firmware, add the SOCCP firmware to the Nord, Mahua and Glymur
+  packagegroups, vendor the legacy protobuf recipe from meta-oe, and backport a
+  weston writeback connector cleanup fix (meta-qcom)
+- Migrate to the new layer format (meta-raspberrypi)
+- Gate rknpu NPU support on a machine feature (meta-rockchip)
+- Update the branches page for L4T R39.2.2 / JetPack 7.2.2 and fix the vpi-tests
+  optflow_lk output argument (meta-tegra, meta-tegra-community)
+
 ### Added
 
 - Add the meta-qcom-arduino BSP layer and the uno-q (Arduino UNO Q, QRB2210) and
@@ -473,6 +504,9 @@ and this project adheres to
 
 - Add the Eliza-EVK eMMC and IPQ9574 RDP433 machines (meta-qcom)
 - Add the libpulse and pgbouncer recipes (meta-oe)
+- Add the baresip SIP client and libre recipes (meta-multimedia)
+- Add IQ10 RRD platform support to the Hexagon DSP binaries and the Nord RRD
+  packagegroup (meta-qcom)
 - Add the venus-protocol recipe (oe-core)
 - Add the nvidia-video-codec-sdk 13.0.37 recipe (meta-tegra)
 
