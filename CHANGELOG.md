@@ -12,6 +12,8 @@ and this project adheres to
 
 - Start the 2026.12 release, codenamed `Shetland`, and bump IMG_VERSION to
   26.12.0 (meta-yoe, kas)
+- Update the README release notes for 7.2.2 and the documented
+  LAYERSERIES_COMPAT (meta-tegra)
 
 ## [2026.11] - 2026-11-30
 
