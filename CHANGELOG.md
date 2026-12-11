@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to
 [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2026.12] - 2026-12-31
+
+### Changed
+
+- Start the 2026.12 release, codenamed `Shetland`, and bump IMG_VERSION to
+  26.12.0 (meta-yoe, kas)
+- Update the README release notes for 7.2.2 and the documented
+  LAYERSERIES_COMPAT (meta-tegra)
+
 ## [2026.11] - 2026-11-30
 
 ### Changed
