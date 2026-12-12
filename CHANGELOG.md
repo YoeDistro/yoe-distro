@@ -14,6 +14,49 @@ and this project adheres to
   26.12.0 (meta-yoe, kas)
 - Update the README release notes for 7.2.2 and the documented
   LAYERSERIES_COMPAT (meta-tegra)
+- Add argcomplete support for most bitbake programs, bump the version to 2.21.0,
+  prefer bsdunzip from libarchive when unpacking zip files and fix netrc
+  authentication in the wget fetcher under pseudo (bitbake)
+- Find layers with the new layer format in scripts/machine-summary (meta-arm)
+- Split out the imx-secure-enclave test programs, set FIT entry points for
+  i.MX91 and i.MX95, add missing NXP Wi-Fi package mappings and drop pulseaudio
+  support (meta-freescale)
+- Add the Purwa IoT EVK machine, Monaco and Lemans Draco EVK device trees and
+  CAMX overlays, a nord RRD variant, an Eliza EVK initramfs image and the
+  camxmetadata and qdte-lite recipes, migrate the QTEE TAs to qtee-tas, run
+  OP-TEE as an FF-A partition on shikra, move the capsule recipes to dynamic
+  layers and upgrade qairt-sdk to 2.53.0, the camxlib libraries, camx-dlkm,
+  OP-TEE, TF-A and boot firmware (meta-qcom)
+- Add a riscv-tune-selftests workflow and fix the quick start docs (meta-riscv)
+- Migrate to the new layer format (meta-rockchip, meta-security)
+- Create S before copying sw-description in swupdate-image (meta-swupdate)
+- Update tensorrt to 11.4 and add a missing libnvidia-container dependency
+  (meta-tegra)
+- Upgrade go to 1.27.5, mesa to 26.3.1, sqlite3 to 3.55.0, python3-cryptography
+  to 51.0.1, pipewire to 1.6.12 (with rewritten dynamic packaging),
+  wpa_supplicant to 2.12.2, xz to 5.8.5, libpam to 1.7.4, libcap-ng to 1.0, kmod
+  to 34.4 and vim to 9.2.1470, pull glibc 2.44 stable branch updates, remove zip
+  and 7zip support in favour of bsdtar for .zip archives, sign U-Boot with
+  rsa3072 keys added through fdt_add_pubkey, add an rm-work config fragment,
+  libxcrypt ptests, systemd-boot Type #1 entries for unified kernel images and a
+  native gtk-update-icon-cache, and drop many obsolete patches (oe-core)
+- Security fixes for sudo (CVE-2026-82474 regression), libsndfile1
+  (CVE-2026-37555, CVE-2022-33065), tar (CVE-2026-5704 regression) and cpio
+  (CVE-2026-66484 regression) (oe-core)
+- Upgrade samba to 4.25.3, apache2 to 2.4.72, nginx to 1.30.9, nodejs to
+  26.15.0, mongodb to 7.0.50, valkey to 9.2.2, unbound to 1.26.3, rsyslog to
+  8.2612.1, redis to 8.12.2, libabigail to 3.1, capnproto to 1.6.1, miniupnpd to
+  2.3.12, vulkan-cts to 1.4.7.2, tclap to 1.6.0 and about 40 python3 recipes,
+  add ggml, whisper-cpp, whisper-models, sysledctl, zip (moved from oe-core) and
+  eight PostgreSQL extension recipes, fetch many recipes over https, fix the bcc
+  ptests and riscv64 support and fix a racy libgpiod edge-event ptest (meta-oe,
+  meta-python, meta-networking, meta-webserver, meta-multimedia)
+- Security fixes for samba (CVE-2026-110538, CVE-2026-120972, CVE-2026-126983,
+  CVE-2026-120378), apache2 (CVE-2026-58577, CVE-2026-141404, CVE-2026-140065,
+  CVE-2026-138785, CVE-2026-138782), nginx (CVE-2026-137663, CVE-2026-141128,
+  CVE-2026-141132, CVE-2026-141133, CVE-2026-141135, CVE-2026-141138) and
+  psqlodbc (CVE-2026-149018, CVE-2026-149019, CVE-2026-149020) (meta-networking,
+  meta-webserver, meta-oe)
 
 ## [2026.11] - 2026-11-30
 
