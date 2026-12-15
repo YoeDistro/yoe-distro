@@ -34,5 +34,5 @@ FILES:${PN} += "${nonarch_base_libdir}/udev \
 		${nonarch_base_libdir} \
                "
 
-EXCLUDE_FROM_WORLD = "1"
+EXCLUDE_FROM_WORLD = True
 
