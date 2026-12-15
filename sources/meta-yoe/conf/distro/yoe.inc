@@ -35,7 +35,7 @@ http://.*/.*     http://downloads.yoctoproject.org/mirror/sources/ \n \
 https://.*/.*    http://downloads.yoctoproject.org/mirror/sources/ \n"
 
 # Allow reusing DL_DIR from the current build as a mirror for other builds.
-BB_GENERATE_MIRROR_TARBALLS = "1"
+BB_GENERATE_MIRROR_TARBALLS = True
 
 # Template for feed server
 PACKAGE_FEED_URIS ?= "http://<feedserver>:8000/"
@@ -57,7 +57,7 @@ BB_GIT_SHALLOW_DEPTH = "1"
 
 # This defaults to enabled if both BB_GIT_SHALLOW and
 # BB_GENERATE_MIRROR_TARBALLS are enabled
-BB_GENERATE_SHALLOW_TARBALLS = "1"
+BB_GENERATE_SHALLOW_TARBALLS = True
 
 PRSERV_HOST ?= "localhost:0"
 
