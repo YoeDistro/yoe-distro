@@ -14,6 +14,164 @@ and this project adheres to
   26.12.0 (meta-yoe, kas)
 - Update the README release notes for 7.2.2 and the documented
   LAYERSERIES_COMPAT (meta-tegra)
+- Add argcomplete support for most bitbake programs, bump the version to 2.21.0,
+  prefer bsdunzip from libarchive when unpacking zip files and fix netrc
+  authentication in the wget fetcher under pseudo (bitbake)
+- Find layers with the new layer format in scripts/machine-summary (meta-arm)
+- Split out the imx-secure-enclave test programs, set FIT entry points for
+  i.MX91 and i.MX95, add missing NXP Wi-Fi package mappings and drop pulseaudio
+  support (meta-freescale)
+- Add the Purwa IoT EVK machine, Monaco and Lemans Draco EVK device trees and
+  CAMX overlays, a nord RRD variant, an Eliza EVK initramfs image and the
+  camxmetadata and qdte-lite recipes, migrate the QTEE TAs to qtee-tas, run
+  OP-TEE as an FF-A partition on shikra, move the capsule recipes to dynamic
+  layers and upgrade qairt-sdk to 2.53.0, the camxlib libraries, camx-dlkm,
+  OP-TEE, TF-A and boot firmware (meta-qcom)
+- Add a riscv-tune-selftests workflow and fix the quick start docs (meta-riscv)
+- Migrate to the new layer format (meta-rockchip, meta-security)
+- Create S before copying sw-description in swupdate-image (meta-swupdate)
+- Update tensorrt to 11.4 and add a missing libnvidia-container dependency
+  (meta-tegra)
+- Upgrade go to 1.27.5, mesa to 26.3.1, sqlite3 to 3.55.0, python3-cryptography
+  to 51.0.1, pipewire to 1.6.12 (with rewritten dynamic packaging),
+  wpa_supplicant to 2.12.2, xz to 5.8.5, libpam to 1.7.4, libcap-ng to 1.0, kmod
+  to 34.4 and vim to 9.2.1470, pull glibc 2.44 stable branch updates, remove zip
+  and 7zip support in favour of bsdtar for .zip archives, sign U-Boot with
+  rsa3072 keys added through fdt_add_pubkey, add an rm-work config fragment,
+  libxcrypt ptests, systemd-boot Type #1 entries for unified kernel images and a
+  native gtk-update-icon-cache, and drop many obsolete patches (oe-core)
+- Security fixes for sudo (CVE-2026-82474 regression), libsndfile1
+  (CVE-2026-37555, CVE-2022-33065), tar (CVE-2026-5704 regression) and cpio
+  (CVE-2026-66484 regression) (oe-core)
+- Upgrade samba to 4.25.3, apache2 to 2.4.72, nginx to 1.30.9, nodejs to
+  26.15.0, mongodb to 7.0.50, valkey to 9.2.2, unbound to 1.26.3, rsyslog to
+  8.2612.1, redis to 8.12.2, libabigail to 3.1, capnproto to 1.6.1, miniupnpd to
+  2.3.12, vulkan-cts to 1.4.7.2, tclap to 1.6.0 and about 40 python3 recipes,
+  add ggml, whisper-cpp, whisper-models, sysledctl, zip (moved from oe-core) and
+  eight PostgreSQL extension recipes, fetch many recipes over https, fix the bcc
+  ptests and riscv64 support and fix a racy libgpiod edge-event ptest (meta-oe,
+  meta-python, meta-networking, meta-webserver, meta-multimedia)
+- Security fixes for samba (CVE-2026-110538, CVE-2026-120972, CVE-2026-126983,
+  CVE-2026-120378), apache2 (CVE-2026-58577, CVE-2026-141404, CVE-2026-140065,
+  CVE-2026-138785, CVE-2026-138782), nginx (CVE-2026-137663, CVE-2026-141128,
+  CVE-2026-141132, CVE-2026-141133, CVE-2026-141135, CVE-2026-141138) and
+  psqlodbc (CVE-2026-149018, CVE-2026-149019, CVE-2026-149020) (meta-networking,
+  meta-webserver, meta-oe)
+- Set BB_GENERATE_MIRROR_TARBALLS, INITRAMFS_IMAGE_BUNDLE, task flags and
+  similar switches to `True` or `False` in the distro and project configs;
+  BitBake now rejects values such as `"1"` for them, so local configs may need
+  the same change (meta-yoe)
+- Add native support for boolean variables and flags with getBool() and
+  getBoolFlag(), speed up runqueue worker polling and task dependency data
+  handling, fix a deferred task performance regression and retry on transient
+  GCS fetch errors (bitbake)
+- Convert variables and flags to booleans and add a convert-boolean-variables
+  script to help other layers, move unzip to meta-oe, drop pycryptodomex in
+  favour of pycryptodome, merge several python3 module packages into
+  python3-core, add perl-generators-native with a perl-rdeps QA check, the
+  dlopen-rdepends and ptest-skip-executable classes, a vulkan-wsi-layer recipe
+  and `bitbake-layers show-distros`, support multiple kernels and custom
+  configurations in FIT images, run the kea daemons unprivileged, build ppp
+  without OpenSSL by default and drop many obsolete patches (oe-core)
+- Upgrade clang/llvm to 23.1.8, python3 to 3.15.3, linux-yocto 6.18 to 6.18.67,
+  boost to 1.93.0, curl to 8.24.0, bind to 9.20.32, cups to 2.4.21, dbus to
+  1.16.6, flex to 2.7.18, gnupg to 2.5.25, rpm to 6.1.1, less to 710, procps to
+  4.0.8, python3-pycryptodome to 4.7.0, python3-lxml to 6.2.1 and vim to
+  9.2.1563, default the target clang and gcc to the tune's -march and -mabi on
+  RISC-V and backport a gcc ext-dce fix (oe-core)
+- Security fixes for curl (CVE-2026-111480, CVE-2026-111481, CVE-2026-111482,
+  CVE-2026-111483, CVE-2026-111484, CVE-2026-111878, CVE-2026-111950,
+  CVE-2026-111951, CVE-2026-111952, CVE-2026-111953, CVE-2026-111954,
+  CVE-2026-115528, CVE-2026-115529, CVE-2026-124332, CVE-2026-124333,
+  CVE-2026-124334, CVE-2026-124335, CVE-2026-125700, CVE-2026-125701), busybox
+  (CVE-2026-88830, CVE-2026-88831, CVE-2026-88832, CVE-2026-88834,
+  CVE-2026-88839, CVE-2026-88840, CVE-2026-108119, CVE-2026-124742), dbus
+  (CVE-2026-94422, CVE-2026-128885, CVE-2026-128886, CVE-2026-128987,
+  CVE-2026-129257, CVE-2026-143951, CVE-2026-143952), python3 (CVE-2026-16052,
+  CVE-2026-103995, CVE-2026-107784, CVE-2026-115559, CVE-2026-115791,
+  CVE-2026-116566), rpm (CVE-2026-84837, CVE-2026-84838, CVE-2026-95519,
+  CVE-2026-95520, CVE-2026-95521, CVE-2026-103242), vim (CVE-2026-154491,
+  CVE-2026-155333, CVE-2026-155334, CVE-2026-155335, CVE-2026-155336,
+  CVE-2026-155337), cups (CVE-2026-107655, CVE-2026-107885, CVE-2026-118978),
+  grub (CVE-2026-103945), perl (CVE-2026-148636), shadow (CVE-2026-150246),
+  speexdsp (CVE-2026-150761) and sudo (CVE-2026-150135) (oe-core)
+- Upgrade grpc to 1.86.0, php to 8.6.1, nodejs to 26.15.1, samba to 4.25.4, krb5
+  to 1.22.5, wolfssl to 5.9.6, wireshark to 4.6.11, tbb to 2023.3.0, webkitgtk3
+  to 2.54.6, freerdp3 to 3.35.0, asio to 1.40.0, castxml to 0.9.0, cockpit to
+  375, hdf5 to 2.3.1, ostree to 2026.8, simpleiot to 0.37.0, zabbix to 8.0.1,
+  python3-glances to 5.0.1, python3-scikit-build to 1.0.1, python3-zeep to
+  5.0.0, python3-protobuf to 7.37.1 and over 100 more recipes, add agec,
+  fatrace, llama-cpp, whisper-vad-models, a BSD-licensed stdbuf, unzip (moved
+  from oe-core), python3-aiortsp, python3-asyncpg, python3-dpkt,
+  python3-meteorjson, python3-meteorjson-orjson, python3-python-sbom-backend and
+  python3-pyzipper, add ptests for rsinit, uutils-coreutils and whisper-cpp, fix
+  flaky libgpiod, sdbus-c++ and kernel-selftest ptests and convert variables and
+  flags to booleans (meta-oe, meta-python, meta-networking, meta-webserver,
+  meta-multimedia, meta-filesystems, meta-gnome, meta-initramfs, meta-perl,
+  meta-xfce)
+- Security fixes for samba and libtalloc (CVE-2026-151236), samba
+  (CVE-2026-120375, CVE-2026-125632, CVE-2026-125636, CVE-2026-135112,
+  CVE-2026-135113, CVE-2026-135115, CVE-2026-142144, CVE-2026-142145,
+  CVE-2026-142146, CVE-2026-142147, CVE-2026-142149, CVE-2026-154252,
+  CVE-2026-154253, CVE-2026-154254), hostapd (CVE-2026-151535, CVE-2026-156770,
+  CVE-2026-156771, CVE-2026-156773, CVE-2026-156774, CVE-2026-156776), krb5
+  (CVE-2026-131917, CVE-2026-131918, CVE-2026-137717, CVE-2026-138338,
+  CVE-2026-144713, CVE-2026-144714, CVE-2026-144716, CVE-2026-155441), proftpd
+  (CVE-2026-145552, CVE-2026-145553, CVE-2026-145554, CVE-2026-145555,
+  CVE-2026-149063), wireshark (CVE-2026-152830 to CVE-2026-152845,
+  CVE-2026-153957), dnsmasq (CVE-2026-149676) and netdata (CVE-2026-146587)
+  (meta-networking, meta-oe, meta-webserver)
+- Security fixes for wolfssl (19 CVEs, including CVE-2026-150191,
+  CVE-2026-150192 and CVE-2026-155377), php (CVE-2024-8928, CVE-2026-128988,
+  CVE-2026-150185, CVE-2026-150387, CVE-2026-150630, CVE-2026-150690,
+  CVE-2026-150691, CVE-2026-150728, CVE-2026-150739, CVE-2026-151055,
+  CVE-2026-151056, CVE-2026-151070, CVE-2026-151083, CVE-2026-151112,
+  CVE-2026-151113), hdf5 (CVE-2026-120759, CVE-2026-120760, CVE-2026-159030,
+  CVE-2026-159040, CVE-2026-159041, CVE-2026-159042, CVE-2026-159043,
+  CVE-2026-159044, CVE-2026-159045, CVE-2026-159087), psqlodbc (CVE-2026-159032
+  to CVE-2026-159039), pgbouncer (CVE-2026-145678, CVE-2026-145679,
+  CVE-2026-145680), opencv (CVE-2026-135290, CVE-2026-137083), nodejs
+  (CVE-2026-143945), iperf3 (CVE-2026-148288), libcdio (CVE-2026-146825), libraw
+  (CVE-2026-150718), libvncserver (CVE-2026-157866), liberror-perl
+  (CVE-2026-119252), libunicode-linebreak-perl (CVE-2026-8594), python3-glances
+  (CVE-2026-33641), python3-reportlab (CVE-2026-149215, CVE-2026-149218) and
+  python3-svglib (CVE-2026-155794) (meta-oe, meta-networking, meta-perl,
+  meta-python)
+- Update arm-toolchain to 16.2.rel1, use the latest TF-A, SCP and EDK2 sources
+  on rdn2 and u-boot 2026.10 on corstone1000 (meta-arm)
+- Upgrade linux-imx, linux-qoriq, u-boot-imx, imx-atf and imx-mkimage to
+  LF6.18.54-2.2.0, linux-fslc to 7.3.9, linux-fslc-lts to 6.18.68, qoriq-atf to
+  2.14, firmware-imx to 8.34 and firmware-ele-imx to 3.1.0, move the i.MX card
+  configuration from alsa-lib to imx-alsa-conf, stop shipping a generic
+  /etc/asound.conf and migrate to the new layer format (meta-freescale)
+- Remove the lx2160acex7 machine, add the cubox-i SoM v1.5 device trees and
+  migrate to the new layer format (meta-freescale-3rdparty)
+- Upgrade linux-intel and linux-intel-rt to 6.18.66, intel-microcode to
+  20261110, intel-compute-runtime to 26.44.40734.8, intel-graphics-compiler to
+  2.43.9, level-zero to 1.36.0, onednn to 3.14.2 and opencl-clang to 23.1.0, add
+  the prebuilt intel-npu-compiler, enable the NPU in openvino-inference-engine
+  and migrate to the new layer format (meta-intel)
+- Update linux-qcom-next to 7.4-rc4, linux-qcom-6.18 to 6.18.63 and u-boot-qcom
+  to v2027.01-rc3, upgrade qcom-adreno to 1.907.2, camera-service to 1.0.9,
+  TF-A, OP-TEE and boot firmware, add Adreno X2-45 support to mesa and migrate
+  to the new layer format (meta-qcom)
+- Load the kernel from the bootflow device in rpi-u-boot-scr and boot only after
+  a successful load, enable the rtc machine feature on raspberrypi5, drop the
+  synaptics-killswitch license flag and allow disabling RPi 3 x64 audio
+  (meta-raspberrypi)
+- Add the milkv-pioneer machine and a RustSBI recipe, upgrade linux-mainline to
+  7.4 and update the K1 and K3 boot components (meta-riscv)
+- Update swupdate to 2026.12.1 and swugenerator to 0.10 (meta-swupdate)
+- Enable the fTPM by default on tegra234 and the TPM dispatcher on tegra264,
+  package the BL31 and FSI firmware on tegra264, add the python3-tensorrt-lean
+  and python3-tensorrt-dispatch recipes and fix FDTOVERLAYS parsing in
+  l4t-extlinux-config (meta-tegra)
+- Upgrade python3-jetson-stats to 7.3.0 (meta-tegra-community)
+- Add initial Linux 7.3 and U-Boot 2027.01 support, package the TAS67CD-AEC
+  overlay on am62dxx-evm and migrate to the new layer format (meta-ti)
+- Convert variables and flags to booleans (meta-arm, meta-freescale,
+  meta-freescale-3rdparty, meta-intel, meta-raspberrypi, meta-riscv,
+  meta-rockchip, meta-swupdate, meta-tegra, meta-tegra-community, meta-ti)
 
 ## [2026.11] - 2026-11-30
 

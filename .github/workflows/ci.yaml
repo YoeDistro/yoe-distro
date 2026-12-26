@@ -53,11 +53,8 @@ jobs:
       - name: Test Image
         run: |
           export DISPLAY=":0"
-          echo TESTIMAGE_AUTO:qemuall = \"1\" >> conf/local.conf
+          echo TESTIMAGE_AUTO:qemuall = True >> conf/local.conf
           /bin/bash -c ". ./envsetup.sh qemuarm64 && bitbake yoe-sdk-image"
       - name: Prepare results
         run: |
           /bin/bash -c ". ./envsetup.sh qemuarm64 && resulttool report build/tmp/log/oeqa"
-      - name: Clean shared state
-        run: |
-          /bin/bash -c ". ./envsetup.sh qemuarm64 && ./sources/openembedded-core/scripts/sstate-cache-management.py -d --remove-orphans -y "
