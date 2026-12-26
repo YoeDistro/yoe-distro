@@ -21,7 +21,7 @@ local_conf_header:
   package feeds nullified for ptests: |
     PACKAGE_FEED_URIS ?= ""
     EXTRA_IMAGE_FEATURES:append = " allow-empty-password empty-root-password allow-root-login post-install-logging"
-    TESTIMAGE_AUTO = "1"
+    TESTIMAGE_AUTO = True
     IMAGE_INSTALL:append = " ssh-pregen-hostkeys"
 
   Enable for world builds: |
