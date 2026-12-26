@@ -172,6 +172,24 @@ and this project adheres to
 - Convert variables and flags to booleans (meta-arm, meta-freescale,
   meta-freescale-3rdparty, meta-intel, meta-raspberrypi, meta-riscv,
   meta-rockchip, meta-swupdate, meta-tegra, meta-tegra-community, meta-ti)
+- Upgrade simpleiot to 0.38.0 and python3-py7zr to 1.1.5, add 32 python3 recipes
+  to the ptest package lists and fix their ptests, fix loading ImageMagick in
+  python3-wand and exempi in python3-python-xmp-toolkit on musl, add missing
+  runtime dependencies to python3-bumble, python3-devtools, python3-matplotlib
+  and python3-screeninfo and fix libgpiod edge-event ptests failing under load
+  (meta-oe, meta-python)
+- simpleiot now keeps history for one year by default and deletes older history
+  after the upgrade; set `SIOT_STORE_MAX_AGE` before the first start to keep it
+  (meta-oe)
+- Security fixes for python3-py7zr (GHSA-v7rv-29hq-cmgw, GHSA-mhmq-gpmw-5w7g,
+  GHSA-xjxc-8p8p-5f4q) (meta-python)
+- Move rpidistro-ffmpeg to dynamic-recipes as it needs meta-oe and disable its
+  ffplay by default, allow machines to override the U-Boot entry point and load
+  address, add a native build of rpi-eeprom, accept any whitespace in
+  KERNEL_DEVICETREE and do not create /etc/sysctl.conf on systemd images
+  (meta-raspberrypi)
+- Fix parsing of recipes which inherit swupdate by using booleans in the class
+  (meta-swupdate)
 
 ## [2026.11] - 2026-11-30
 
