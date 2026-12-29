@@ -232,6 +232,28 @@ and this project adheres to
   in userspace-resource-manager (meta-qcom)
 - Upgrade rpi-eeprom to v2026.12.02.1-2712 and fix corrupted rendering in mesa
   on v3d and vc4 (meta-raspberrypi)
+- Upgrade can-utils to 2026.12, jasper to 4.3.0, freerdp3 to 3.35.1, xmlsec1 to
+  1.3.14, castxml to 0.9.1, simpleiot to 0.38.2, libimobiledevice-glue to 1.4.0,
+  python3-fastapi to 0.170.1, python3-huey to 3.6.0, python3-pikepdf to 10.20.0
+  and 11 more recipes, fix a use after free in gupnp and fix another flaky
+  libgpiod C++ ptest (meta-oe, meta-python, meta-perl, meta-xfce)
+- xmlsec1 now rejects empty input to digest and signature transforms and limits
+  the number of references and transforms it processes by default, and the
+  jasper soname changes to `libjasper.so.8`, so its users need a rebuild
+  (meta-oe)
+- Security fixes for libio-socket-ssl-perl (CVE-2026-129891, CVE-2026-129892),
+  jasper (GHSA-8r8j-p3f8-hq88) and freerdp3 (GHSA-j42h-58pj-5pfj) (meta-perl,
+  meta-oe)
+- Upgrade linux-fslc-imx to 6.18.71 (meta-freescale)
+- Add the Draco EVK hexagon-dsp-binaries to the IQ-8275 and IQ-9075 EVK
+  packagegroups, write contents.xml into each flash variant and fix wrong colors
+  of YUV video buffers in mesa on freedreno (meta-qcom)
+- Update the Qt 6.12 submodule revisions, add gRPC to the SDK for the qtgrpc
+  example servers and fix the mingw32 builds of grpc, c-ares and openssl
+  (meta-qt6)
+- Add the raspberrypi-cm4-io-board machine, enforce the UART only on hardware
+  which needs it and fix parsing of the kernel recipes by using
+  INITRAMFS_IMAGE_BUNDLE as a boolean (meta-raspberrypi)
 
 ## [2026.11] - 2026-11-30
 
